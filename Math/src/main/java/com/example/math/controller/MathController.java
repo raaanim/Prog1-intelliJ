@@ -3,10 +3,8 @@ package com.example.math.controller;
 import org.springframework.web.bind.annotation.*;
 import com.example.math.service.MathService;
 
-
-
-@org.springframework.stereotype.Controller
-@RequestMapping(path = "/math")
+@RestController
+@RequestMapping("/math")
 public class MathController {
 
     private final MathService mathService;
@@ -15,33 +13,23 @@ public class MathController {
         this.mathService = mathService;
     }
 
-        //localhost:8081/sum
-        @GetMapping("/sum/{a}/{b}")
-        public @ResponseBody int sum(@PathVariable int a, @PathVariable int b) {
-            return mathService.sum(a,b);
-        }
-
-        //localhost:8081/sub
-        @RequestMapping(path = "/sub/{a}/{b}")
-        public @ResponseBody int sub(@PathVariable int a, @PathVariable int b) {
-            return mathService.sub(a,b);
-        }
-
-    /*
-        //localhost:8081/multiply
-        @PostMapping(path = "/sub/{a}/{b}")
-        public int multiply(@RequestBody MultiplyRequest req) {
-            return mathService.multiply(req.geta(), req.getb());
-        }
-
-    */
-
-        //localhost:8081/divide
-        @GetMapping(path = "/divide/{a}/{b}")
-        public @ResponseBody String divide(@PathVariable float a, @PathVariable float b) {
-          return mathService.divide(a,b);
-
-        }
-
+    @GetMapping("/sum/{a}/{b}")
+    public int sum(@PathVariable int a, @PathVariable int b) {
+        return mathService.sum(a, b);
     }
 
+    @GetMapping("/sub/{a}/{b}")
+    public int sub(@PathVariable int a, @PathVariable int b) {
+        return mathService.sub(a, b);
+    }
+
+    @PostMapping("/multiply")
+    public int multiply(@RequestBody com.example.math.controller.MultiplyRequest req) {
+        return mathService.multiply(req.getA(), req.getB());
+    }
+
+    @GetMapping("/divide/{a}/{b}")
+    public String divide(@PathVariable float a, @PathVariable float b) {
+        return mathService.divide(a, b);
+    }
+}
